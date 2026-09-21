@@ -34,6 +34,8 @@ import CookiePolicy from './components/legal/CookiePolicy';
 import TermsAndConditions from './components/legal/TermsAndConditions';
 import ContactForm from './components/contact/ContactForm';
 import EmailVerificationBanner from './components/shared/EmailVerificationBanner';
+import Landing from './components/landing/Landing';
+import Spinner from './components/shared/Spinner';
 
 const StyledAppContainer = styled.div`
   min-height: 100vh;
@@ -55,6 +57,24 @@ const StyledMainContent = styled.div`
   width: 100%;
 `;
 
+const AuthLoadingWrap = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 1rem;
+  min-height: 200px;
+`;
+
+function HomeFeed({ isLoading, t }) {
+  return (
+    <>
+      <SearchBar />
+      {isLoading ? <Popup popupText={t("Finding latest content...")} /> : null}
+      <Grid />
+    </>
+  );
+}
+
 function App() {
   const { t } = useTranslation();
 
@@ -73,6 +93,16 @@ function App() {
     initialize();
   }, [getContents, getContentsSortedByVoteDesc]);
 
+  const rootElement = authStatus.isLoading ? (
+    <AuthLoadingWrap>
+      <Spinner size="40px" />
+    </AuthLoadingWrap>
+  ) : authStatus.isLoggedIn ? (
+    <HomeFeed isLoading={isLoading} t={t} />
+  ) : (
+    <Landing />
+  );
+
   return (
     <StyledAppContainer>
       <TopBanner isLoggedIn={authStatus.isLoggedIn} name={authStatus.user ? authStatus.user.name : t("guest")}/>
@@ -82,15 +112,7 @@ function App() {
       
       <StyledMainContent>
         <Routes>
-          <Route path="/" 
-            element={
-              <>
-                <SearchBar />
-                {isLoading ? <Popup popupText={t("Finding latest content...")}/> : null}
-                <Grid />
-              </>
-            }
-          />
+          <Route path="/" element={rootElement} />
           <Route path="/admin" 
             element={
               <>

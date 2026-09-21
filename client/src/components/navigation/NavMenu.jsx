@@ -137,6 +137,9 @@ export default function NavMenu(props) {
         </>
       ) : (
         <>
+          <Li $isActive={location.pathname === '/course'}>
+            <Link $isActive={location.pathname === '/course'} onClick={() => handleClick('/course', menuOpen)}>{t("Course")}</Link>
+          </Li>
           <Li $isActive={location.pathname === '/login'}>
             <Link $isActive={location.pathname === '/login'} onClick={() => handleClick('/login', menuOpen)}>{t("Log In")}</Link>
           </Li>

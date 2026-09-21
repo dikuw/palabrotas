@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { useTranslation } from "react-i18next";
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useCourseStore } from '../../store/course';
 import { useAuthStore } from '../../store/auth';
 import { canAccessLesson, FREE_LESSON_MAX, SUBSCRIPTION_REQUIRED_MESSAGE } from '../../utils/subscriptionGate';
@@ -100,6 +100,7 @@ const AccountLink = styled(Link)`
 
 export default function Course(props) {
   const { t } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { authStatus } = useAuthStore();
   const { lessons, currentLesson, lessonContent, getLessons, getLesson, getLessonContent } = useCourseStore();
   const [selectedLesson, setSelectedLesson] = useState('');
@@ -120,6 +121,37 @@ export default function Course(props) {
     };
     loadLessons();
   }, [getLessons]);
+
+  // Deep-link from landing CTA: /course?lesson=1
+  useEffect(() => {
+    if (isLoadingLessons || !lessons.length || selectedLesson) return;
+
+    const lessonParam = searchParams.get('lesson');
+    if (!lessonParam) return;
+
+    const lessonNumber = Number(lessonParam);
+    const match = lessons.find((lesson) => lesson.lessonNumber === lessonNumber);
+    if (!match) return;
+
+    if (!canAccessLesson(authStatus.user, match.lessonNumber)) {
+      setSelectedLesson(match._id);
+      setAccessError(t(SUBSCRIPTION_REQUIRED_MESSAGE));
+    } else {
+      setSelectedLesson(match._id);
+    }
+
+    const next = new URLSearchParams(searchParams);
+    next.delete('lesson');
+    setSearchParams(next, { replace: true });
+  }, [
+    isLoadingLessons,
+    lessons,
+    selectedLesson,
+    searchParams,
+    setSearchParams,
+    authStatus.user,
+    t,
+  ]);
 
   useEffect(() => {
     if (selectedLesson) {
