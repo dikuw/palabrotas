@@ -35,6 +35,7 @@ import TermsAndConditions from './components/legal/TermsAndConditions';
 import ContactForm from './components/contact/ContactForm';
 import EmailVerificationBanner from './components/shared/EmailVerificationBanner';
 import Landing from './components/landing/Landing';
+import Practice from './components/practice/Practice';
 import Spinner from './components/shared/Spinner';
 
 const StyledAppContainer = styled.div`
@@ -167,6 +168,7 @@ function App() {
           <Route path="/account-deleted"
             element={<AccountDeleted />}
           />
+          <Route path="/practice" element={<Practice />} />
           <Route path="/flashcards" 
             element={
               <>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useContentStore } from '../../store/content';
 import { useAuthStore } from '../../store/auth';
 import { useUserStore } from '../../store/user';
@@ -73,6 +73,18 @@ const ResendButton = styled.button`
 const StatusText = styled.p`
   margin: 10px 0 0;
   font-size: 0.9rem;
+`;
+
+const PracticeLink = styled(Link)`
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 20px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
 `;
 
 const SubscriptionCard = styled.div`
@@ -365,6 +377,10 @@ export default function Account() {
         )}
         {billingMessage && <StatusText>{billingMessage}</StatusText>}
       </SubscriptionCard>
+
+      {authStatus.user.isAdmin && (
+        <PracticeLink to="/practice">{t('Speaking practice')}</PracticeLink>
+      )}
 
       <Streak
         currentStreak={currentStreak}

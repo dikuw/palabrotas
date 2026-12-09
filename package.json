@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "nodemon server/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test server/practice/practice.test.js",
     "check:routes": "node --test scripts/check-routes.test.js",
     "build": "npm install && npm install --prefix client && npm run build --prefix client",
     "start": "node server/index.js",
@@ -19,6 +19,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
     "@google-cloud/storage": "^7.0.0",
     "@google-cloud/text-to-speech": "^5.0.0",
     "@redux-devtools/extension": "^3.3.0",

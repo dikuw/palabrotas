@@ -64,6 +64,20 @@ GCS_BUCKET_NAME=your-gcs-bucket
 
 # Optional, used by server/scripts/setupSystemUser.js
 # SYSTEM_USER_PASSWORD=
+
+# Speaking practice (admin). Values are read from the environment; do not hardcode them.
+AZURE_SPEECH_KEY=your-azure-speech-key
+AZURE_SPEECH_REGION=eastus
+ANTHROPIC_API_KEY=your-anthropic-api-key
+# Optional. Defaults to claude-sonnet-5-5.
+# ANTHROPIC_MODEL=claude-sonnet-5-5
+# Optional. Defaults to es-CO-SalomeNeural.
+# AZURE_TTS_VOICE=es-CO-SalomeNeural
+# Optional. Defaults: 200 assessments per user per day, 10 new cards, start at lesson 1, America/New_York.
+# PRACTICE_DAILY_LIMIT=200
+# PRACTICE_NEW_PER_DAY=10
+# PRACTICE_START_LESSON=1
+# PRACTICE_TIMEZONE=America/New_York
 ```
 
 `ENV=production` is what turns on the secure session cookie, serves the built client, and selects the production Google callback URL. `PORT` defaults to 5000 when unset.
