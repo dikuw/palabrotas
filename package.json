@@ -9,6 +9,7 @@
     "dev": "nodemon server/index.js",
     "test": "node --test server/practice/practice.test.js",
     "check:routes": "node --test scripts/check-routes.test.js",
+    "seed:practice": "node server/scripts/seedPracticeCards.js",
     "build": "npm install && npm install --prefix client && npm run build --prefix client",
     "start": "node server/index.js",
     "heroku-postbuild": "cd client && npm install && npm run build"
