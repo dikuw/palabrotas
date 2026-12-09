@@ -448,14 +448,14 @@ export const resendVerificationEmail = async (req, res) => {
 export const googleCallback = (req, res, next) => {
   passport.authenticate('google', function(err, user, info) {
     if (err) {
-      const frontendURL = process.env.NODE_ENV === 'production'
+      const frontendURL = process.env.ENV === 'production'
         ? 'https://www.palabrotas.app'
         : 'http://localhost:3000';
       return res.redirect(`${frontendURL}/login?error=Authentication failed`);
     }
     
     if (!user || isDeletedUser(user)) {
-      const frontendURL = process.env.NODE_ENV === 'production'
+      const frontendURL = process.env.ENV === 'production'
         ? 'https://www.palabrotas.app'
         : 'http://localhost:3000';
       return res.redirect(`${frontendURL}/login?error=No user found`);
@@ -463,7 +463,7 @@ export const googleCallback = (req, res, next) => {
 
     req.logIn(user, async function(err) {
       if (err) {
-        const frontendURL = process.env.NODE_ENV === 'production'
+        const frontendURL = process.env.ENV === 'production'
           ? 'https://www.palabrotas.app'
           : 'http://localhost:3000';
         return res.redirect(`${frontendURL}/login?error=Login failed`);
@@ -479,7 +479,7 @@ export const googleCallback = (req, res, next) => {
       
       await user.save();
 
-      const frontendURL = process.env.NODE_ENV === 'production'
+      const frontendURL = process.env.ENV === 'production'
         ? 'https://www.palabrotas.app'
         : 'http://localhost:3000';
       return res.redirect(frontendURL);

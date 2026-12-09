@@ -18,7 +18,7 @@ passport.deserializeUser((id, done) => {
 
 passport.use(User.createStrategy());
 
-const callbackURL = process.env.NODE_ENV === 'production'
+const callbackURL = process.env.ENV === 'production'
   ? 'https://www.palabrotas.app/api/auth/google/callback'  // Production URL
   : 'http://localhost:5000/api/auth/google/callback';  // Development URL
 

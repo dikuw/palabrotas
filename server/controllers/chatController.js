@@ -4,9 +4,21 @@ import OpenAI from "openai";
 
 const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
+function requireUser(req, res) {
+  if (!req.isAuthenticated?.() || !req.user) {
+    res.status(401).json({ error: 'You must be logged in.' });
+    return null;
+  }
+  return req.user;
+}
+
 export const createChat = async (req, res) => {
   try {
-    const { userId, title, prompt, lessonId } = req.body;
+    const sessionUser = requireUser(req, res);
+    if (!sessionUser) return;
+
+    const { title, prompt, lessonId } = req.body;
+    const userId = sessionUser.id;
 
     // Initialize messages array
     const initialMessages = [];
@@ -66,10 +78,16 @@ export const createChat = async (req, res) => {
 
 export const sendMessage = async (req, res) => {
   try {
-    const { userId, chatId, message } = req.body;
+    const sessionUser = requireUser(req, res);
+    if (!sessionUser) return;
 
-    let chat = await Chat.findOne({ _id: chatId, userId });
+    const { chatId, message } = req.body;
+
+    const chat = await Chat.findById(chatId);
     if (!chat) return res.status(404).json({ error: "Chat not found" });
+    if (String(chat.userId) !== String(sessionUser.id)) {
+      return res.status(403).json({ error: "Forbidden" });
+    }
 
     // Format existing messages for OpenAI API
     const formattedMessages = chat.messages.map(m => ({
